@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Электронная библиотека</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Моя библиотека</a></h1>
+
+      <a href="/add" class="btn">+Добавить книгу</a>
+    </header>
+
+    <main>
+      <form action="/" method="get" class="search-form">
+        <input
+          type="text"
+          name="q"
+          placeholder="Поиск по названию или автору..."
+          value="{{ query }}"
+        />
+        <button type="submit">Найти</button>
+      </form>
+
+      {% if books %}
+      <div class="books-grid">
+        {% for book in books %}
+        <div class="book-card">
+          <h3>{{ book.title }}</h3>
+          <p class="author">{{ book.author }}</p>
+
+          {% if book.year %}
+          <p class="year">{{ book.year }} г.</p>
+          {% endif %}
+
+          <a href="/book/{{ book.id }}" class="read-btn">Читать PDF</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="empty">Книг пока нет. Добавь первую!</p>
+      {% endif %}
+    </main>
+  </body>
+</html>

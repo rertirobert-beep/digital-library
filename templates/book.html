@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- В заголовок вкладки подставляем название самой книги -->
+    <title>{{ book.title }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Моя библиотека</a></h1>
+      <a href="/" class="btn">← Все книги</a>
+    </header>
+
+    <main>
+      <div class="book-header">
+        <div>
+          <h2>{{ book.title }}</h2>
+          <p class="author">
+            {{ book.author }}{% if book.year %} • {{ book.year }} г.{% endif %}
+          </p>
+        </div>
+
+        <!-- Кнопка удаления завёрнута в форму с method="post" -->
+        <form action="/delete/{{ book.id }}" method="post">
+          <button type="submit" class="delete-btn">Удалить книгу</button>
+        </form>
+      </div>
+
+      <!-- iframe — встроенное окно браузера, которое само открывает PDF прямо на странице -->
+      <iframe
+        src="{{ url_for('static', filename='books/' + book.filename) }}"
+        class="pdf-viewer"
+        width="100%"
+        height="700px"
+      >
+      </iframe>
+    </main>
+  </body>
+</html>

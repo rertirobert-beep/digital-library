@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Добавить книгу</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1><a href="/">Моя библиотека</a></h1>
+
+      <a href="/" class="btn">← Назад</a>
+    </header>
+
+    <main>
+      <h2>Добавить новую книгу</h2>
+
+      <form
+        action="/add"
+        method="post"
+        enctype="multipart/form-data"
+        class="add-form"
+      >
+        <label>Название книги:</label>
+        <input
+          type="text"
+          name="title"
+          required
+          placeholder="Например: Мастер и Маргарита"
+        />
+
+        <label>Автор:</label>
+        <input
+          type="text"
+          name="author"
+          required
+          placeholder="Например: Михаил Булгаков"
+        />
+
+        <label>Год издания:</label>
+        <input type="number" name="year" placeholder="Например: 1967" />
+
+        <label>PDF-файл книги:</label>
+        <input type="file" name="pdf" accept=".pdf" required />
+
+        <button type="submit" class="btn">Сохранить книгу</button>
+      </form>
+    </main>
+  </body>
+</html>
