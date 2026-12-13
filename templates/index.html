@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Электронная библиотека</title>
-
+    <title>Моя библиотека</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}"
@@ -12,39 +16,66 @@
   </head>
   <body>
     <header>
-      <h1><a href="/">Моя библиотека</a></h1>
-
-      <a href="/add" class="btn">+Добавить книгу</a>
+      <div class="header-inner">
+        <h1><a href="/">📚 Моя библиотека</a></h1>
+        <a href="/add" class="btn">+ Добавить книгу</a>
+      </div>
     </header>
 
     <main>
-      <form action="/" method="get" class="search-form">
-        <input
-          type="text"
-          name="q"
-          placeholder="Поиск по названию или автору..."
-          value="{{ query }}"
-        />
-        <button type="submit">Найти</button>
-      </form>
+      <section class="hero">
+        <h2>Цифровая коллекция</h2>
+        <p class="subtitle">
+          Храните, ищите и читайте PDF-книги прямо в браузере {% if books %} •
+          <span class="badge">{{ books|length }} в каталоге</span>{% endif %}
+        </p>
+
+        <form action="/" method="get" class="search-form">
+          <input
+            type="text"
+            name="q"
+            placeholder="Поиск по названию или автору..."
+            value="{{ query }}"
+          />
+          <button type="submit">Найти</button>
+        </form>
+      </section>
 
       {% if books %}
       <div class="books-grid">
         {% for book in books %}
         <div class="book-card">
-          <h3>{{ book.title }}</h3>
-          <p class="author">{{ book.author }}</p>
-
-          {% if book.year %}
-          <p class="year">{{ book.year }} г.</p>
-          {% endif %}
-
-          <a href="/book/{{ book.id }}" class="read-btn">Читать PDF</a>
+          <div class="book-cover">
+            <span class="cover-letter">{{ book.title[0]|upper }}</span>
+            {% if book.year %}
+            <span class="cover-year">{{ book.year }}</span>
+            {% endif %}
+          </div>
+          <div class="book-info">
+            <h3>{{ book.title }}</h3>
+            <p class="author">{{ book.author }}</p>
+            <a href="/book/{{ book.id }}" class="read-btn">Читать PDF →</a>
+          </div>
         </div>
         {% endfor %}
       </div>
       {% else %}
-      <p class="empty">Книг пока нет. Добавь первую!</p>
+      <div class="empty-state">
+        <div class="empty-icon">📖</div>
+        <h3>
+          {% if query %}Ничего не найдено{% else %}Библиотека пока пуста{% endif
+          %}
+        </h3>
+        <p>
+          {% if query %}Попробуйте изменить запрос «{{ query }}»{% else
+          %}Загрузите свою первую PDF-книгу, чтобы начать{% endif %}
+        </p>
+        {% if not query %}
+        <a href="/add" class="btn">+ Загрузить книгу</a>
+        {% else %}
+        <a href="/" class="btn">Сбросить поиск</a>
+        {% endif %}
+      </div>
       {% endif %}
     </main>
   </body>
